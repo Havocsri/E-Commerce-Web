@@ -62,7 +62,7 @@ function NavBar() {
             </span>
           </Link>
            <Link
-            to="/products"
+            to="/favorites"
             className="rounded-full p-2 text-xl text-gray-600 transition hover:bg-purple-100 hover:text-purple-600"
           >
           <FiHeart ></FiHeart>
