@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 
 function Footer() {
   return (
-    <footer className="bg-gray-900 px-10 py-10    text-white">
+    <footer className="bg-gray-900 px-5 py-10 text-white sm:px-8 lg:px-10">
 
-      <div className="mx-auto grid max-w-7xl grid-cols-3  gap-6">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
 
         {/* Website Details */}
         <div>

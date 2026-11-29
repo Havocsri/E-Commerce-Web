@@ -1,4 +1,4 @@
-
+import image from "../assets/image.png"
 import { Link } from "react-router-dom";
 
 function Hero() {
@@ -33,7 +33,7 @@ function Hero() {
         <div className="w-full md:w-1/2">
 
           <img
-            src=""
+            src={image}
             alt="Fashion products"
             className="mx-auto w-full max-w-125 rounded-lg"
           />
