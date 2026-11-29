@@ -3,19 +3,19 @@ import { Link } from "react-router-dom";
 
 function Hero() {
   return (
-    <section className="bg-pink-50 px-10 py-20">
+    <section className="bg-pink-50 px-5 py-10 md:px-10 md:py-16 lg:py-20">
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-8 md:flex-row md:justify-between">
 
         {/* Left Content */}
-        <div className="max-w-lg">
+        <div className="max-w-lg text-center md:text-left">
 
-          <h1 className="text-5xl font-bold text-gray-900">
+          <h1 className="text-3xl font-bold text-gray-900 md:text-4xl lg:text-5xl">
             Discover Your
             <span className="text-pink-500"> Style</span>
           </h1>
 
-          <p className="mt-5 text-lg text-gray-600">
+          <p className="mt-5 text-base text-gray-600 md:text-lg">
             Find the best products for your everyday style.
             Shop your favorites at the best prices.
           </p>
@@ -30,12 +30,14 @@ function Hero() {
         </div>
 
         {/* Right Image */}
-        <div>
+        <div className="w-full md:w-1/2">
+
           <img
             src=""
             alt="Fashion products"
-            className="w-125 rounded-lg"
+            className="mx-auto w-full max-w-125 rounded-lg"
           />
+
         </div>
 
       </div>
