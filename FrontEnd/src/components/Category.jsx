@@ -31,13 +31,13 @@ function Category() {
   ];
 
   return (
-    <section className="px-10 py-12">
+    <section className="px-4 py-10 md:px-8 lg:px-10 lg:py-12">
 
       <h2 className="mb-8 text-center text-3xl font-bold text-gray-900">
         Shop By Category
       </h2>
 
-      <div className="grid grid-cols-5 gap-6">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5 lg:grid-cols-5 lg:gap-6">
 
         {categories.map((category, index) => (
 
@@ -50,7 +50,7 @@ function Category() {
             <img
               src={category.image}
               alt={category.name}
-              className="h-52 w-full object-cover group hover:translate-y-0.5"
+              className="h-40 w-full object-cover md:h-48 lg:h-52"
             />
 
             <h3 className="py-4 text-center font-semibold text-gray-800">
