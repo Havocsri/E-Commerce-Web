@@ -41,10 +41,12 @@ function Register() {
 
       navigate("/login");
 
+    // ...existing code...
     } catch (error) {
       setError(
-        error.message || "Registration failed"
+        error.response?.data?.message || "Registration failed"
       );
+// ...existing code...
     } finally {
       setLoading(false);
     }
