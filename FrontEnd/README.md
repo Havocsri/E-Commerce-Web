@@ -19,6 +19,14 @@ Lavirs is a MERN Stack E-Commerce website.
 - Category Section
 - Footer
 - Responsive Design
+- User registration
+- User login
+- Product listing
+- Product filtering by category, price, and discount
+- Product sorting
+- Add/remove products from favorites
+- Backend API integration
+- Loading and error messages for API requests
 
 ## Project Structure
 
@@ -29,9 +37,12 @@ src/
   - Hero.jsx
   - Category.jsx
   - Footer.jsx
-- pages/Home.jsx
+- pages/
+  ├── Home.jsx
+  ├── Register.jsx
+  ├── Login.jsx
+  └── products.jsx
 
-- assets/
 
 ## Responsive Design
 
@@ -47,4 +58,9 @@ src/
 - Category section created
 - Footer created
 - Responsive design completed for all sections
+- login and register page completed 
+- product listing with filter also completed 
 
+## Project Status
+
+Frontend development in progress.

@@ -48,15 +48,20 @@ function Products() {
 
 
 // Add or remove a product from favorites
-  const handleFavorite = (productId) => {
-    setFavorites((previousFavorites) => {
-      if (previousFavorites.includes(productId)) {
-        return previousFavorites.filter((id) => id !== productId);
-      }
-      // Add product to favorites
-      return [...previousFavorites, productId];
-    });
-  };
+  // Add or remove a product from backend favorites
+const handleFavorite = async (productId) => {
+  try {
+    const response = await API.post(`/favorites/${productId}`);
+
+    setFavorites(
+      response.data.favorites.map((id) => id.toString())
+    );
+
+  } catch (error) {
+    console.log("Favorite update failed:", error);
+    
+  }
+};
 // Reset all filters to their default values
   const clearFilters = () => {
     setSelectedCategory("All Products");
