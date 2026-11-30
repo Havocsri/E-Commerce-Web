@@ -9,8 +9,7 @@ function Register() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    password: "",
-    confirmPassword: "",
+    password: ""
   });
 
   const [error, setError] = useState("");
@@ -32,13 +31,11 @@ function Register() {
     try {
       setLoading(true);
 
-      const response = await API.post("/auth/register", {
+       await API.post("/auth/register", {
         name: formData.name,
         email: formData.email,
         password: formData.password,
       });
-
-      console.log("Registration successful:", response.data);
 
       alert("Account created successfully!");
 
@@ -46,7 +43,7 @@ function Register() {
 
     } catch (error) {
       setError(
-        error.response?.data?.message || "Registration failed"
+        error.message || "Registration failed"
       );
     } finally {
       setLoading(false);
