@@ -62,6 +62,22 @@ const handleFavorite = async (productId) => {
     
   }
 };
+  
+  // Add product to cart
+const handleAddToCart = async (productId) => {
+  try {
+    const response = await API.post(`/cart/${productId}`, {
+  qty: 1
+});
+
+    alert(response.data.message);
+  } catch (error) {
+    alert(
+      error.response?.data?.message || "Failed to add product"
+    );
+  }
+};
+  
 // Reset all filters to their default values
   const clearFilters = () => {
     setSelectedCategory("All Products");
@@ -161,8 +177,7 @@ const handleFavorite = async (productId) => {
             setSortBy={setSortBy}
             showFilters={showFilters}
             setShowFilters={setShowFilters}
-            // clearFilters={clearFilters}
-            // filteredCount={filteredProducts.length}
+            clearFilters={clearFilters}
           />
  
           {/* Products section */}
@@ -289,6 +304,7 @@ const handleFavorite = async (productId) => {
                         {/* Add to cart button */}
                       <button
                           type="button"
+                           onClick={() => handleAddToCart(product._id)}
                           className="w-full mt-4 bg-black text-white py-2.5 rounded-lg text-xs sm:text-sm font-medium hover:bg-gray-800 transition"
                       >
                         Add to Cart
