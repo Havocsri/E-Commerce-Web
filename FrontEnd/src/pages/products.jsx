@@ -156,8 +156,8 @@ function Products() {
             setSortBy={setSortBy}
             showFilters={showFilters}
             setShowFilters={setShowFilters}
-            clearFilters={clearFilters}
-            filteredCount={filteredProducts.length}
+            // clearFilters={clearFilters}
+            // filteredCount={filteredProducts.length}
           />
  
           {/* Products section */}

@@ -20,7 +20,8 @@ function ProductFilters({
     "Footwear",
   ];
 
-  return (
+    return (
+        <>
     <aside
       className={`w-full lg:w-64 shrink-0 ${
         showFilters ? "block" : "hidden"
@@ -133,7 +134,8 @@ function ProductFilters({
         </div>
 
       </div>
-    </aside>
+            </aside>
+            </>
   );
 }
 
