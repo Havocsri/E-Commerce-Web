@@ -6,6 +6,7 @@ import Products from './pages/products'
 import { Routes, Route } from "react-router-dom";
 import Register from './pages/Register'
 import Login from './pages/Login'
+import Categories from './pages/Categories'
 
 function App() {
  
@@ -17,6 +18,7 @@ function App() {
         <Route path="/products" element={<Products />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/categories" element={<Categories />} />
       </Routes>
       <Footer />
     </>

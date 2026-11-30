@@ -1,4 +1,4 @@
-import image from "../assets/image.png"
+import image from "../assets/image6.png"
 import { Link } from "react-router-dom";
 
 function Hero() {
