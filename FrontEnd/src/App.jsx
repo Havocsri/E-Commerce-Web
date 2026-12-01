@@ -8,6 +8,7 @@ import Register from './pages/Register'
 import Login from './pages/Login'
 import Categories from './pages/Categories'
 import Cart from './pages/Cart'
+import Favorites from './pages/fav'
 
 function App() {
  
@@ -21,6 +22,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/categories" element={<Categories />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/favorites" element={<Favorites />} />
       </Routes>
       <Footer />
     </>

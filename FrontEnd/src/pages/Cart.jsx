@@ -11,11 +11,12 @@ function Cart() {
   useEffect(() => {
     const loadCart = async () => {
       try {
+         setError("");
         const response = await API.get("/cart");
-        console.log("Product Details:", response.data[0]);
-console.log("Price:", response.data[0]?.price);
-console.log("Original Price:", response.data[0]?.originalPrice);
-console.log("Discount:", response.data[0]?.discount);
+        // console.log("Product Details:", response.data[0]);
+        // console.log("Price:", response.data[0]?.price);
+        // console.log("Original Price:", response.data[0]?.originalPrice);
+        // console.log("Discount:", response.data[0]?.discount);
         setCartItems(response.data);
       } catch (error) {
         setError(
@@ -32,6 +33,7 @@ console.log("Discount:", response.data[0]?.discount);
   // Update product quantity
   const updateQuantity = async (productId, newQty) => {
     try {
+       setError("");
       await API.put(`/cart/${productId}`, {
         qty: newQty,
       });
@@ -39,19 +41,24 @@ console.log("Discount:", response.data[0]?.discount);
       const response = await API.get("/cart");
       setCartItems(response.data);
     } catch (error) {
-      alert(error.response?.data?.message || "Quantity update failed");
+      setError(
+      error.response?.data?.message || "Quantity update failed"
+    );
     }
   };
 
   // Remove product
   const removeProduct = async (productId) => {
     try {
+       setError("");
       await API.delete(`/cart/${productId}`);
 
       const response = await API.get("/cart");
       setCartItems(response.data);
     } catch (error) {
-      alert(error.response?.data?.message || "Failed to remove product");
+      setError(
+      error.response?.data?.message || "Failed to remove product"
+    );
     }
   };
 
@@ -79,7 +86,7 @@ console.log("Discount:", response.data[0]?.discount);
 
   if (loading) {
     return (
-      <p className="text-center py-20">
+      <p className="min-h-screen  flex justify-center items-center">
         Loading cart...
       </p>
     );
@@ -87,7 +94,7 @@ console.log("Discount:", response.data[0]?.discount);
 
   if (error) {
     return (
-      <p className="text-center py-20 text-red-500">
+      <p className="min-h-screen text-red-500 flex items-center justify-center">
         {error}
       </p>
     );
@@ -100,7 +107,11 @@ console.log("Discount:", response.data[0]?.discount);
         <h1 className="text-3xl font-bold text-gray-900 mb-8">
           My Cart
         </h1>
-
+{error && (
+  <p className="text-red-500 text-sm mb-4">
+    {error}
+  </p>
+)}
         {cartItems.length === 0 ? (
           <div className="bg-white rounded-xl p-10 text-center">
             <h2 className="text-xl font-semibold">
