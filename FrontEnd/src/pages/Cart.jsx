@@ -7,54 +7,27 @@ function Cart() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch cart products
-  const fetchCart = async () => {
-    try {
-      const response = await API.get("/cart");
-      console.log("Cart Data:", response.data);
+  // Load cart products
+  useEffect(() => {
+    const loadCart = async () => {
+      try {
+        const response = await API.get("/cart");
+        console.log("Product Details:", response.data[0]);
+console.log("Price:", response.data[0]?.price);
+console.log("Original Price:", response.data[0]?.originalPrice);
+console.log("Discount:", response.data[0]?.discount);
+        setCartItems(response.data);
+      } catch (error) {
+        setError(
+          error.response?.data?.message || "Failed to load cart"
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
 
-      setCartItems(response.data);
-    } catch (error) {
-      setError(
-        error.response?.data?.message || "Failed to load cart"
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
- useEffect(() => {
-  API.get("/cart")
-    .then((response) => {
-      setCartItems(response.data);
-    })
-    .catch((error) => {
-      setError(
-        error.response?.data?.message || "Failed to load cart"
-      );
-    })
-    .finally(() => {
-      setLoading(false);
-    });
-}, []);useEffect(() => {
-  const loadCart = async () => {
-    try {
-      const response = await API.get("/cart");
-
-      console.log("Cart Data:", response.data);
-
-      setCartItems(response.data);
-    } catch (error) {
-      setError(
-        error.response?.data?.message || "Failed to load cart"
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  loadCart();
-}, []);
+    loadCart();
+  }, []);
 
   // Update product quantity
   const updateQuantity = async (productId, newQty) => {
@@ -63,7 +36,8 @@ function Cart() {
         qty: newQty,
       });
 
-      fetchCart();
+      const response = await API.get("/cart");
+      setCartItems(response.data);
     } catch (error) {
       alert(error.response?.data?.message || "Quantity update failed");
     }
@@ -73,9 +47,11 @@ function Cart() {
   const removeProduct = async (productId) => {
     try {
       await API.delete(`/cart/${productId}`);
-      fetchCart();
-    } catch {
-      alert("Failed to remove product");
+
+      const response = await API.get("/cart");
+      setCartItems(response.data);
+    } catch (error) {
+      alert(error.response?.data?.message || "Failed to remove product");
     }
   };
 
@@ -85,12 +61,36 @@ function Cart() {
     0
   );
 
+  // Calculate original price
+  const originalTotal = cartItems.reduce(
+    (total, item) =>
+      total + (item.originalPrice || item.price) * item.qty,
+    0
+  );
+
+  // Calculate total discount
+  const totalDiscount = originalTotal - totalPrice;
+
+  // Calculate total items
+  const totalItems = cartItems.reduce(
+    (total, item) => total + item.qty,
+    0
+  );
+
   if (loading) {
-    return <p className="text-center py-20">Loading cart...</p>;
+    return (
+      <p className="text-center py-20">
+        Loading cart...
+      </p>
+    );
   }
 
   if (error) {
-    return <p className="text-center py-20 text-red-500">{error}</p>;
+    return (
+      <p className="text-center py-20 text-red-500">
+        {error}
+      </p>
+    );
   }
 
   return (
@@ -137,18 +137,33 @@ function Cart() {
                       {item.name}
                     </h2>
 
-                    <p className="text-lg font-bold mt-2">
-                      ₹{item.price}
-                    </p>
+                    {/* Product Price */}
+                    <div className="mt-2">
+
+                      {item.originalPrice > item.price && (
+                        <div className="flex items-center gap-2 mt-1">
+
+                          <p className="line-through text-gray-400 text-sm">
+                            ₹{item.originalPrice}
+                          </p>
+
+                          <p className="text-green-600 text-sm font-medium">
+                            {item.discount}% OFF
+                          </p>
+
+                        </div>
+                      )}
+
+                    </div>
 
                     {/* Quantity Buttons */}
                     <div className="flex items-center gap-3 mt-4">
+
                       <button
                         onClick={() =>
                           updateQuantity(item._id, item.qty - 1)
                         }
-                        disabled={item.qty <= 1}
-                        className="border rounded px-3 py-1 disabled:opacity-40"
+                        className="border rounded px-3 py-1 cursor-pointer "
                       >
                         -
                       </button>
@@ -159,11 +174,12 @@ function Cart() {
                         onClick={() =>
                           updateQuantity(item._id, item.qty + 1)
                         }
-                        disabled={item.qty >= item.stock}
-                        className="border rounded px-3 py-1 disabled:opacity-40"
+                        
+                        className="border rounded px-3 py-1 cursor-pointer"
                       >
                         +
                       </button>
+
                     </div>
 
                     {/* Remove Button */}
@@ -174,11 +190,6 @@ function Cart() {
                       Remove
                     </button>
 
-                  </div>
-
-                  {/* Subtotal */}
-                  <div className="font-semibold">
-                    ₹{item.price * item.qty}
                   </div>
 
                 </div>
@@ -195,16 +206,24 @@ function Cart() {
 
               <div className="flex justify-between mb-4">
                 <span>Total Items</span>
-                <span>
-                  {cartItems.reduce(
-                    (total, item) => total + item.qty,
-                    0
-                  )}
-                </span>
+                <span>{totalItems}</span>
               </div>
 
-              <div className="flex justify-between mb-5">
-                <span>Total Price</span>
+              <div className="flex justify-between mb-4">
+                <span>Original Price</span>
+                <span>₹{originalTotal}</span>
+              </div>
+
+              <div className="flex justify-between mb-4 text-green-600">
+                <span>Discount</span>
+                <span>- ₹{totalDiscount}</span>
+              </div>
+
+              <div className="border-t pt-4 flex justify-between mb-5">
+                <span className="font-semibold">
+                  Total Price
+                </span>
+
                 <span className="font-bold">
                   ₹{totalPrice}
                 </span>
@@ -220,6 +239,7 @@ function Cart() {
 
           </div>
         )}
+
       </div>
     </div>
   );
