@@ -9,11 +9,13 @@ import Login from './pages/Login'
 import Categories from './pages/Categories'
 import Cart from './pages/Cart'
 import Favorites from './pages/fav'
+import ScrollBar from './components/ScrollBar'
 
 function App() {
  
   return (
     <>
+      <ScrollBar />
       <NavBar />
       <Routes>
       <Route path="/" element={<Home />} />
