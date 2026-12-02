@@ -1,11 +1,29 @@
 
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
 import { FiSearch, FiShoppingCart, FiUser,FiHeart } from "react-icons/fi";
-
+import { useState } from "react";
 
 function NavBar() {
+
+    const [search, setSearch] = useState("");
+    const navigate = useNavigate();
+
+
+   // Search product
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    const searchValue = search.trim();
+
+    if (!searchValue) {
+      return;
+    }
+
+    navigate(`/products?search=${encodeURIComponent(searchValue)}`);
+  };
+
   return (
-    <nav className="bg-white flex shadow-xl">
+    <nav className="bg-white flex ">
      <div className="mx-auto flex flex-wrap max-w-7xl justify-between gap-4 px-6 py-4 md:flex-nowrap md:justify-center md:gap-20">
 
         {/* Logo */}
@@ -36,17 +54,19 @@ function NavBar() {
         </div>
 
         {/* Search */}
-        <div className="relative order-3 flex h-10 w-full items-center justify-center gap-4 rounded-lg bg-gray-200 px-3 py-2 md:order-0 md:w-auto">
+        <form onSubmit={handleSearch} className="relative order-3 flex h-10 w-full items-center justify-center gap-4 rounded-lg bg-gray-200 px-3 py-2 md:order-0 md:w-auto">
 
           <input
             type="text"
             placeholder="Search..."
             className="w-40 bg-transparent pl-6 text-gray-600 placeholder:text-gray-400 focus:outline-none"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
           />
-
+          {/* <button type="submit"> */}
           <FiSearch className="absolute left-3 text-gray-500" />
-
-        </div>
+          {/* </button> */}
+        </form>
 
         {/* Icons */}
         <div className="order-2 flex items-center gap-4 md:order-0 md:gap-9">

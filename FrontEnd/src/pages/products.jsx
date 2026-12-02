@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import API from "../api/api";
 import ProductFilters from "../components/ProductFilters";
+import { useSearchParams } from "react-router-dom";
 
 function Products() {
   // Store all products fetched from the backend
@@ -25,6 +26,10 @@ function Products() {
 
   // Control mobile filter visibility
   const [showFilters, setShowFilters] = useState(false);
+
+  const [searchParams] = useSearchParams();
+
+  const searchQuery = searchParams.get("search") || "";
 
   // Fetch products when the component loads
   useEffect(() => {
@@ -90,6 +95,10 @@ const handleAddToCart = async (productId) => {
   // Filter products based on category, price, and discount
   const filteredProducts = products
     .filter((product) => {
+      const searchMatch =
+  product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+  product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+  product.brand.toLowerCase().includes(searchQuery.toLowerCase());
        // Check category match
       const categoryMatch = selectedCategory === "All Products" ||
         product.category === selectedCategory;
@@ -107,7 +116,7 @@ const handleAddToCart = async (productId) => {
         (product.discount || 0) >= Number(selectedDiscount);
 
        // Include product only when all filters match
-      return categoryMatch && minMatch && maxMatch && discountMatch;
+      return categoryMatch && minMatch && maxMatch && discountMatch && searchMatch;
     })
       // Sort filtered products
     .sort((a, b) => {
@@ -223,16 +232,10 @@ const handleAddToCart = async (productId) => {
                 </h2>
 
                 <p className="text-gray-500 text-sm mt-2">
-                  Try changing your filters.
+                   Try another search or change your filters.
                 </p>
 
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                  className="mt-4 bg-black text-white px-5 py-2 rounded-lg"
-                >
-                  Clear Filters
-                </button>
+               
               </div>
             ) : (
                  // Responsive product card grid
