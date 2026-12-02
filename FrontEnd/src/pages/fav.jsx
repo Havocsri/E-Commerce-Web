@@ -45,7 +45,7 @@ function Favorites() {
             );
         }
     };
-
+    
     // Loading
     if (loading) {
         return (

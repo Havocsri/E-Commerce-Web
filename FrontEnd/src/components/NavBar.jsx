@@ -7,8 +7,10 @@ import API from "../api/api";
 function NavBar() {
 
     const [search, setSearch] = useState("");
-    const navigate = useNavigate();
-
+  const navigate = useNavigate();
+  // State to control search suggestions visibility
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  
    const [allProducts, setAllProducts] = useState([]);
 
    // Search product
@@ -20,7 +22,7 @@ function NavBar() {
     if (!searchValue) {
       return;
     }
-
+    setShowSuggestions(false);
     navigate(`/products?search=${encodeURIComponent(searchValue)}`);
   };
 
@@ -101,15 +103,26 @@ function NavBar() {
           <input
             type="text"
             placeholder="Search..."
+            // Show suggestions when the search input is focused
+            onFocus={() => setShowSuggestions(true)}
+            onKeyDown={(event) => {
+              if (event.key == "Enter") {
+                handleSearch();
+              }
+            }}
             className="w-40 bg-transparent pl-7 text-gray-600 placeholder:text-gray-400 focus:outline-none"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            // Show suggestions and update search text while typing
+            onChange={(e) => {
+              setShowSuggestions(true);
+              setSearch(e.target.value)
+            }}
           />
          
           <FiSearch className="absolute left-3 text-gray-500" />
           
            {/* Search Suggestions */}
-          {search.trim() && (
+          {showSuggestions &&search.trim() && (
             <div className="absolute left-0 top-12 z-50 w-full  min-w-72 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg">
 
               {suggestions.length > 0 ? (

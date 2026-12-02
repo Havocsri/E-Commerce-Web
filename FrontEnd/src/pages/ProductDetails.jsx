@@ -11,6 +11,9 @@ function ProductDetails() {
   const [error, setError] = useState("");
   const [selectedImage, setSelectedImage] = useState(0);
 
+      // Store selected favorite product IDs
+    const [favorites, setFavorites] = useState([]);
+    
   // Fetch product details
   useEffect(() => {
     const fetchProduct = async () => {
@@ -27,6 +30,25 @@ function ProductDetails() {
     fetchProduct();
   }, [id]);
 
+     // Add or remove a product from favorites
+      // Add or remove a product from backend favorites
+     const handleFavorite = async (productId) => {
+      try {
+        // setFavoriteError("");
+        const response = await API.post(`/favorites/${productId}`);
+    
+        setFavorites(
+          response.data.favorites.map((id) => id.toString())
+        );
+    
+      } catch (error) {
+        // setFavoriteError(
+         ( error.response?.data?.message || "Failed to update favorites"
+        );
+      }
+    };
+    
+    
   if (loading) {
     return <p className="text-center py-20">Loading product...</p>;
   }
@@ -47,12 +69,32 @@ function ProductDetails() {
 
           {/* Product Images */}
           <div>
-            <div className="bg-gray-100 rounded-xl h-96 flex items-center justify-center">
+            <div className="bg-gray-100 relative rounded-xl h-96 flex items-center justify-center">
               <img
                 src={product.images[selectedImage]}
                 alt={product.name}
                 className="w-full h-full object-contain"
-              />
+                          />
+                          <button
+                        type="button"
+                         onClick={(event) => {
+                          event.stopPropagation();
+                          handleFavorite(product._id);
+                         }}
+
+                        className="absolute top-3 right-3 bg-white rounded-full p-2 shadow hover:scale-110 cursor-pointer  transition"
+                      >
+                        <span
+                          className={`text-xl ${favorites.includes(product._id)
+                              ? "text-red-500"
+                              : "text-gray-500"
+                            }`}
+                        >
+                          {favorites.includes(product._id)
+                            ? "♥"
+                            : "♡"}
+                        </span>
+                      </button>
             </div>
 
             <div className="flex gap-4 mt-4">
@@ -68,8 +110,10 @@ function ProductDetails() {
                 >
                   <img
                     src={image}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-contain "
+                    
                   />
+                      
                 </button>
               ))}
             </div>

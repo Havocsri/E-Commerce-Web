@@ -26,7 +26,7 @@ function ProductFilters({
       className={`w-full lg:w-64 shrink-0 ${
         showFilters ? "block" : "hidden"
       } lg:block`}
-    >
+     >
       <div className="bg-white border border-gray-200 rounded-xl p-5">
 
         {/* Filter Heading */}
