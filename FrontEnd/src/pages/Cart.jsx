@@ -1,12 +1,14 @@
 
 import { useEffect, useState } from "react";
 import API from "../api/api";
+import { useNavigate } from "react-router-dom";
 
 function Cart() {
   const [cartItems, setCartItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
+  const navigate = useNavigate();
+  
   // Load cart products
   useEffect(() => {
     const loadCart = async () => {
@@ -240,10 +242,11 @@ function Cart() {
                 </span>
               </div>
 
-              <button
+                <button
+                onClick={() => navigate("/checkout")}
                 className="w-full bg-black text-white py-3 rounded-lg hover:bg-gray-800"
               >
-                Proceed to Checkout
+                Proceed to Checkout 
               </button>
 
             </div>

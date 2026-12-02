@@ -10,6 +10,7 @@ import Categories from "./pages/Categories";
 import Cart from "./pages/Cart";
 import Favorites from "./pages/fav";
 import ScrollBar from "./components/ScrollBar";
+import Checkout from "./pages/Checkout";
 
 function MainLayout() {
   return (
@@ -33,6 +34,7 @@ function App() {
         <Route path="/categories" element={<Categories />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/favorites" element={<Favorites />} />
+        <Route path="/checkout" element={<Checkout />} />
       </Route>
 
       <Route
