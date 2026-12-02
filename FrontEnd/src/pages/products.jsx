@@ -35,6 +35,7 @@ function Products() {
 
 // cart  error
   const [cartError, setCartError] = useState("");
+  
 // fav error
   const [favoriteError, setFavoriteError] = useState("");
 

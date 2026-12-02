@@ -13,6 +13,7 @@ import ScrollBar from "./components/ScrollBar";
 import Checkout from "./pages/Checkout";
 import MyOrders from "./pages/MyOrders";
 import ProductDetails from "./pages/ProductDetails";
+import Profile from "./pages/Profile";
 
 function MainLayout() {
   return (
@@ -39,6 +40,7 @@ function App() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/my-orders" element={<MyOrders />} />
         <Route path="/product/:id" element={<ProductDetails />} />
+        <Route path="/profile" element={<Profile />} />
       </Route>
 
       <Route

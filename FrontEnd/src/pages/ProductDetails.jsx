@@ -11,6 +11,9 @@ function ProductDetails() {
   const [error, setError] = useState("");
   const [selectedImage, setSelectedImage] = useState(0);
 
+  // cart  error
+    const [cartError, setCartError] = useState("");
+
       // Store selected favorite product IDs
     const [favorites, setFavorites] = useState([]);
     
@@ -48,6 +51,25 @@ function ProductDetails() {
       }
     };
     
+    // Add product to cart
+  const handleAddToCart = async (productId) => {
+    try {
+
+      setCartError("");
+
+      await API.post(`/cart/${productId}`, {
+        qty: 1
+      });
+
+
+
+    } catch (error) {
+      setCartError(
+        error.response?.data?.message || "Failed to add product"
+      );
+    }
+  };
+
     
   if (loading) {
     return <p className="text-center py-20">Loading product...</p>;
@@ -64,6 +86,12 @@ function ProductDetails() {
   return (
     <div className="min-h-screen bg-gray-50 py-10">
       <div className="max-w-6xl mx-auto px-4">
+
+         {cartError && (
+                <p className="text-red-500 text-center text-sm mb-4">
+                  {cartError}
+                </p>
+              )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 bg-white p-5 sm:p-8 rounded-xl">
 
@@ -190,6 +218,13 @@ function ProductDetails() {
               )}
             </p>
 
+             <button
+                        type="button"
+                        onClick={() => handleAddToCart(product._id)}
+                        className="w-full mt-4 bg-black text-white py-2.5 rounded-lg text-xs sm:text-sm font-medium hover:bg-gray-800 transition"
+                      >
+                        Add to Cart
+                      </button>
           </div>
         </div>
       </div>
