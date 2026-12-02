@@ -27,21 +27,27 @@ function Products() {
   // Control mobile filter visibility
   const [showFilters, setShowFilters] = useState(false);
 
+  // search 
   const [searchParams] = useSearchParams();
 
   const searchQuery = searchParams.get("search") || "";
+
+// cart  error
+  const [cartError, setCartError] = useState("");
+// fav error
+  const [favoriteError, setFavoriteError] = useState("");
+
 
   // Fetch products when the component loads
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-         // Call the products API
+        // Call the products API
         const response = await API.get("/products");
         // Save fetched products in state
         setProducts(response.data);
-      } catch (fetchError) {
+      } catch  {
         setError("Failed to load products");
-        console.error(fetchError);
       } finally {
         // Stop showing the loading state
         setLoading(false);
@@ -52,38 +58,45 @@ function Products() {
   }, []);
 
 
-// Add or remove a product from favorites
+  // Add or remove a product from favorites
   // Add or remove a product from backend favorites
-const handleFavorite = async (productId) => {
+ const handleFavorite = async (productId) => {
   try {
-    const response = await API.post(`/favorites/${productId}`);
+    setFavoriteError("");
+
+    const response = await API.post(`/favorite/${productId}`);
 
     setFavorites(
       response.data.favorites.map((id) => id.toString())
     );
 
   } catch (error) {
-    console.log("Favorite update failed:", error);
-    
-  }
-};
-  
-  // Add product to cart
-const handleAddToCart = async (productId) => {
-  try {
-    const response = await API.post(`/cart/${productId}`, {
-  qty: 1
-});
-
-    alert(response.data.message);
-  } catch (error) {
-    alert(
-      error.response?.data?.message || "Failed to add product"
+    setFavoriteError(
+      error.response?.data?.message || "Failed to update favorites"
     );
   }
 };
-  
-// Reset all filters to their default values
+
+  // Add product to cart
+  const handleAddToCart = async (productId) => {
+    try {
+
+      setCartError("");
+
+      await API.post(`/cart/${productId}`, {
+        qty: 1
+      });
+
+
+
+    } catch (error) {
+      setCartError(
+        error.response?.data?.message || "Failed to add product"
+      );
+    }
+  };
+
+  // Reset all filters to their default values
   const clearFilters = () => {
     setSelectedCategory("All Products");
     setMinPrice("");
@@ -96,17 +109,17 @@ const handleAddToCart = async (productId) => {
   const filteredProducts = products
     .filter((product) => {
       const searchMatch =
-  product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-  product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-  product.brand.toLowerCase().includes(searchQuery.toLowerCase());
-       // Check category match
+        product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        product.brand.toLowerCase().includes(searchQuery.toLowerCase());
+      // Check category match
       const categoryMatch = selectedCategory === "All Products" ||
         product.category === selectedCategory;
-      
+
       // Check minimum price match
       const minMatch = minPrice === "" ||
         product.price >= Number(minPrice);
-      
+
       // Check maximum price match
       const maxMatch = maxPrice === "" ||
         product.price <= Number(maxPrice);
@@ -115,10 +128,10 @@ const handleAddToCart = async (productId) => {
       const discountMatch = selectedDiscount === "All" ||
         (product.discount || 0) >= Number(selectedDiscount);
 
-       // Include product only when all filters match
+      // Include product only when all filters match
       return categoryMatch && minMatch && maxMatch && discountMatch && searchMatch;
     })
-      // Sort filtered products
+    // Sort filtered products
     .sort((a, b) => {
       if (sortBy === "lowToHigh") {
         return a.price - b.price;
@@ -188,11 +201,12 @@ const handleAddToCart = async (productId) => {
             setShowFilters={setShowFilters}
             clearFilters={clearFilters}
           />
- 
+
+        
           {/* Products section */}
           <section className="flex-1 min-w-0">
 
-             {/* Product count and sorting dropdown */}
+            {/* Product count and sorting dropdown */}
             <div className="flex flex-wrap justify-between items-center gap-3 mb-5">
               <p className="text-sm text-gray-600">
                 Showing{" "}
@@ -201,6 +215,19 @@ const handleAddToCart = async (productId) => {
                 </span>{" "}
                 products
               </p>
+
+ 
+                {favoriteError && (
+                  <p className="text-red-500  text-md mb-4">
+                      {favoriteError}
+                   </p>
+                )}
+
+              {cartError && (
+                <p className="text-red-500 text-sm mb-4">
+                  {cartError}
+                </p>
+              )}
 
               <select
                 value={sortBy}
@@ -224,7 +251,7 @@ const handleAddToCart = async (productId) => {
               </select>
             </div>
 
-             {/* Show empty state when no products match */}
+            {/* Show empty state when no products match */}
             {filteredProducts.length === 0 ? (
               <div className="bg-white rounded-xl p-10 text-center">
                 <h2 className="text-lg font-semibold text-gray-800">
@@ -232,15 +259,15 @@ const handleAddToCart = async (productId) => {
                 </h2>
 
                 <p className="text-gray-500 text-sm mt-2">
-                   Try another search or change your filters.
+                  Try another search or change your filters.
                 </p>
 
-               
+
               </div>
             ) : (
-                 // Responsive product card grid
+              // Responsive product card grid
               <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
-                  {filteredProducts.map((product) => (
+                {filteredProducts.map((product) => (
                   // Single product card
                   <div
                     key={product._id}
@@ -253,28 +280,27 @@ const handleAddToCart = async (productId) => {
                         className="w-full h-full object-contain group-hover:scale-105 transition duration-300"
                       />
 
-                        {/* Discount badge */}
+                      {/* Discount badge */}
                       {product.discount > 0 && (
                         <span className="absolute top-3 left-3 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">
                           {product.discount}% OFF
                         </span>
                       )}
 
-                         {/* Favorite button */}
+                      {/* Favorite button */}
                       <button
                         type="button"
                         onClick={() =>
                           handleFavorite(product._id)
                         }
-          
+
                         className="absolute top-3 right-3 bg-white rounded-full p-2 shadow hover:scale-110 transition"
                       >
                         <span
-                          className={`text-xl ${
-                            favorites.includes(product._id)
+                          className={`text-xl ${favorites.includes(product._id)
                               ? "text-red-500"
                               : "text-gray-500"
-                          }`}
+                            }`}
                         >
                           {favorites.includes(product._id)
                             ? "♥"
@@ -283,32 +309,32 @@ const handleAddToCart = async (productId) => {
                       </button>
                     </div>
 
-                      {/* Product name and price */}
+                    {/* Product name and price */}
                     <div className="p-3 sm:p-4">
                       <h2 className="text-sm sm:text-base font-semibold text-gray-800 line-clamp-2 min-h-10">
                         {product.name}
                       </h2>
 
-                        {/* Current price */}
+                      {/* Current price */}
                       <div className="flex items-center gap-2 mt-3 flex-wrap">
                         <span className="text-base sm:text-lg font-bold text-gray-900">
                           ₹{product.price}
                         </span>
 
-                          {/* Original price shown only when discounted */}
+                        {/* Original price shown only when discounted */}
                         {product.originalPrice >
                           product.price && (
-                          <span className="text-xs sm:text-sm text-gray-400 line-through">
-                            ₹{product.originalPrice}
-                          </span>
-                        )}
+                            <span className="text-xs sm:text-sm text-gray-400 line-through">
+                              ₹{product.originalPrice}
+                            </span>
+                          )}
                       </div>
 
-                        {/* Add to cart button */}
+                      {/* Add to cart button */}
                       <button
-                          type="button"
-                           onClick={() => handleAddToCart(product._id)}
-                          className="w-full mt-4 bg-black text-white py-2.5 rounded-lg text-xs sm:text-sm font-medium hover:bg-gray-800 transition"
+                        type="button"
+                        onClick={() => handleAddToCart(product._id)}
+                        className="w-full mt-4 bg-black text-white py-2.5 rounded-lg text-xs sm:text-sm font-medium hover:bg-gray-800 transition"
                       >
                         Add to Cart
                       </button>
