@@ -89,6 +89,14 @@ function Checkout() {
     <div className="min-h-screen bg-gray-50 px-4 py-10">
       <div className="max-w-5xl mx-auto">
 
+         <button
+          type="button"
+          onClick={() => navigate("/cart")}
+          className="mb-5 text-xl font-medium cursor-pointer  bg-black text-white px-3 py-1 rounded-lg hover:bg-gray-800"
+        >
+          ← Cart 
+        </button>
+
         <h1 className="text-3xl font-bold text-gray-900 mb-8">
           Checkout
         </h1>

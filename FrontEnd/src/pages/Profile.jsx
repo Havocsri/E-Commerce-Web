@@ -55,7 +55,7 @@ function Profile() {
         </button>
 
         <button
-          onClick={() => navigate("/cart")}
+          onClick={() => navigate("/checkout")}
           className="w-full text-left cursor-pointer py-4 border-b hover:text-gray-600"
         >
           Checkout

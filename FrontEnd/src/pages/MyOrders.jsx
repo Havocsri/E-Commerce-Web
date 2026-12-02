@@ -1,11 +1,14 @@
 
 import { useEffect, useState } from "react";
 import API from "../api/api";
+import { useNavigate } from 'react-router-dom';
 
 function MyOrders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const navigate = useNavigate();
 
   // Fetch logged-in user's orders
   const fetchOrders = async () => {
@@ -55,6 +58,14 @@ function MyOrders() {
     <div className="min-h-screen bg-gray-50 px-4 py-10 sm:px-8">
 
       <div className="max-w-5xl mx-auto">
+
+         <button
+          type="button"
+          onClick={() => navigate("/checkout")}
+          className="mb-5 text-xl font-medium cursor-pointer  bg-black text-white px-3 py-1 rounded-lg hover:bg-gray-800"
+        >
+           ← Back to Checkout 
+        </button>
 
         <h1 className="text-2xl font-semibold mb-2">
           My Orders
