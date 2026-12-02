@@ -12,6 +12,7 @@ import Favorites from "./pages/fav";
 import ScrollBar from "./components/ScrollBar";
 import Checkout from "./pages/Checkout";
 import MyOrders from "./pages/MyOrders";
+import ProductDetails from "./pages/ProductDetails";
 
 function MainLayout() {
   return (
@@ -37,6 +38,7 @@ function App() {
         <Route path="/favorites" element={<Favorites />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/my-orders" element={<MyOrders />} />
+        <Route path="/product/:id" element={<ProductDetails />} />
       </Route>
 
       <Route

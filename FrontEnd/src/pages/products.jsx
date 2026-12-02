@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import API from "../api/api";
 import ProductFilters from "../components/ProductFilters";
 import { useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function Products() {
   // Store all products fetched from the backend
@@ -37,7 +38,8 @@ function Products() {
 // fav error
   const [favoriteError, setFavoriteError] = useState("");
 
-
+  const navigate = useNavigate();
+  
   // Fetch products when the component loads
   useEffect(() => {
     const fetchProducts = async () => {
@@ -63,8 +65,7 @@ function Products() {
  const handleFavorite = async (productId) => {
   try {
     setFavoriteError("");
-
-    const response = await API.post(`/favorite/${productId}`);
+    const response = await API.post(`/favorites/${productId}`);
 
     setFavorites(
       response.data.favorites.map((id) => id.toString())
@@ -273,7 +274,8 @@ function Products() {
                     key={product._id}
                     className="group bg-white rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg transition duration-300"
                   >
-                    <div className="relative bg-gray-100 h-48 sm:h-60 p-3">
+                    <div onClick={() => navigate(`/product/${product._id}`)}
+                    className="relative bg-gray-100 h-48 sm:h-60 p-3">
                       <img
                         src={product.images[0]}
                         alt={product.name}
@@ -290,9 +292,10 @@ function Products() {
                       {/* Favorite button */}
                       <button
                         type="button"
-                        onClick={() =>
-                          handleFavorite(product._id)
-                        }
+                         onClick={(event) => {
+                          event.stopPropagation();
+                          handleFavorite(product._id);
+                         }}
 
                         className="absolute top-3 right-3 bg-white rounded-full p-2 shadow hover:scale-110 transition"
                       >
