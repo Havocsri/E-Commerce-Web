@@ -186,12 +186,12 @@ const handleUserClick = async () => {
           </Link>
 
           <button
-  type="button"
-  onClick={handleUserClick}
-  className="rounded-full p-2 text-xl text-gray-600 transition hover:bg-purple-100 hover:text-purple-600"
->
-  <FiUser />
-</button>
+               type="button"
+                 onClick={handleUserClick}
+                  className="rounded-full p-2 text-xl text-gray-600 transition hover:bg-purple-100 cursor-pointer  hover:text-purple-600"
+                >
+                <FiUser />
+             </button>
 
         </div>
 

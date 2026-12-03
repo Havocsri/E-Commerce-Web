@@ -3,6 +3,7 @@ import API from "../api/api";
 import ProductFilters from "../components/ProductFilters";
 import { useSearchParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 function Products() {
   // Store all products fetched from the backend
@@ -32,9 +33,6 @@ function Products() {
   const [searchParams] = useSearchParams();
 
   const searchQuery = searchParams.get("search") || "";
-
-// cart  error
-  const [cartError, setCartError] = useState("");
   
 // fav error
   const [favoriteError, setFavoriteError] = useState("");
@@ -83,16 +81,15 @@ function Products() {
   const handleAddToCart = async (productId) => {
     try {
 
-      setCartError("");
-
       await API.post(`/cart/${productId}`, {
         qty: 1
       });
 
+      toast.success("Added to cart successfully!");
 
 
     } catch (error) {
-      setCartError(
+       toast.error(
         error.response?.data?.message || "Failed to add product"
       );
     }
@@ -224,12 +221,6 @@ function Products() {
                       {favoriteError}
                    </p>
                 )}
-
-              {cartError && (
-                <p className="text-red-500 text-sm mb-4">
-                  {cartError}
-                </p>
-              )}
 
               <select
                 value={sortBy}
