@@ -16,6 +16,7 @@ import ProductDetails from "./pages/ProductDetails";
 import Profile from "./pages/Profile";
 import Admin from "./pages/Admin";
 import AdminProducts from "./pages/AdminProducts";
+import AdminOrders from "./pages/AdminOrders";
 
 function MainLayout() {
   return (
@@ -46,7 +47,8 @@ function App() {
         <Route path="/admin" element={<Admin />} />
         <Route path="/admin/products" element={<AdminProducts />} />
       </Route>
-
+       <Route path="/admin/orders" element={<AdminOrders />} />
+      
       <Route
         path="*"
         element={
