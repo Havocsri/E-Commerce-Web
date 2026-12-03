@@ -49,22 +49,6 @@ function Admin() {
           </Link>
         </div>
 
-        {/* Users */}
-        <div className="bg-white p-6 rounded-xl shadow-sm">
-          <h3 className="text-gray-500">Users</h3>
-
-          <p className="text-2xl font-bold mt-3">
-            Manage Users
-          </p>
-
-          <Link
-            to="/admin/users"
-            className="text-blue-600 text-sm mt-4 inline-block hover:underline"
-          >
-            View Users →
-          </Link>
-        </div>
-
       </div>
     </div>
   );

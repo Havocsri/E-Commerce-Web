@@ -32,7 +32,7 @@ function MainLayout() {
 function App() {
   return (
     <Routes>
-        <Route element={<MainLayout />}>
+      <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
         <Route path="/register" element={<Register />} />
@@ -46,8 +46,9 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/admin/products" element={<AdminProducts />} />
+        <Route path="/admin/orders" element={<AdminOrders />} />
       </Route>
-       <Route path="/admin/orders" element={<AdminOrders />} />
+       
       
       <Route
         path="*"

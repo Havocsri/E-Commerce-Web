@@ -17,6 +17,7 @@ function ProductDetails() {
       // Store selected favorite product IDs
     const [favorites, setFavorites] = useState([]);
     
+  const [favoriteError, setFavoriteError] = useState("");
   // Fetch product details
   useEffect(() => {
     const fetchProduct = async () => {
@@ -37,7 +38,7 @@ function ProductDetails() {
       // Add or remove a product from backend favorites
      const handleFavorite = async (productId) => {
       try {
-        // setFavoriteError("");
+         setFavoriteError("");
         const response = await API.post(`/favorites/${productId}`);
     
         setFavorites(
@@ -45,9 +46,9 @@ function ProductDetails() {
         );
     
       } catch (error) {
-        // setFavoriteError(
+         setFavoriteError(
          ( error.response?.data?.message || "Failed to update favorites"
-        );
+        ));
       }
     };
     
@@ -93,6 +94,12 @@ function ProductDetails() {
                 </p>
               )}
 
+        {favoriteError && (
+          <p className="text-red-500 text-sm mb-4 text-center">
+              {favoriteError}
+          </p>
+        )}
+        
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 bg-white p-5 sm:p-8 rounded-xl">
 
           {/* Product Images */}
