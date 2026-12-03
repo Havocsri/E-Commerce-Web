@@ -5,18 +5,18 @@ import API from "../api/api";
 function Profile() {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
-    //const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
     
   // Get logged-in user details
   useEffect(() => {
     const fetchProfile = async () => {
       try {
         const response = await API.get("/auth/profile");
-        console.log("Profile data:", response.data);
+        //console.log("Profile data:", response.data);
         setUser(response.data);
-      } catch (error){
+      } catch{
           navigate("/login");
-           console.log("Profile error:", error.response?.data || error.message);
+          // console.log("Profile error:", error.response?.data || error.message);
       }
     };
 
@@ -24,19 +24,29 @@ function Profile() {
   }, [navigate]);
 
   // Logout user
-  const handleLogout = async () => {
-    try {
-      await API.post("/auth/logout");
-      navigate("/login");
-    } catch (error) {
-      console.log("Logout failed:", error);
-    }
-  };
+ const handleLogout = async () => {
+  try {
+    setError("");
+
+    await API.post("/auth/logout");
+
+    navigate("/login");
+  } catch (error) {
+    setError(
+      error.response?.data?.message || "Logout failed. Please try again."
+    );
+  }
+};
 
   if (!user) return <p className="text-center mt-10">Loading...</p>;
 
   return (
     <div className="min-h-screen bg-gray-100 flex justify-center px-4 py-12">
+      {error && (
+         <p className="text-red-500 text-sm mt-3">
+           {error}
+         </p>
+        )}
 
       <div className="bg-white w-full max-w-md rounded-xl shadow p-6">
 

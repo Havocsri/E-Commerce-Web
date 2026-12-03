@@ -13,9 +13,6 @@ function NavBar() {
   // Store all products fetched from the database
    const [allProducts, setAllProducts] = useState([]);
 
-  // Store the logged-in user details
-  const [user, setUser] = useState(null);
-
    // Search product
   const handleSearch = (e) => {
     e.preventDefault();
@@ -69,19 +66,22 @@ function NavBar() {
     );
   };
 
-  // Fetch the logged-in user's profile details
-useEffect(() => {
-  const fetchUser = async () => {
-    try {
-      const response = await API.get("/auth/profile");
-      setUser(response.data);
-    } catch {
-      setUser(null);
-    }
-  };
+  // Handle profile icon click
+const handleUserClick = async () => {
+  try {
+    const response = await API.get("/auth/profile");
 
-  fetchUser();
-}, []);
+    // Navigate based on user role
+    if (response.data.isAdmin === true) {
+      navigate("/admin");
+    } else {
+      navigate("/profile");
+    }
+
+  } catch {
+    navigate("/login");
+  }
+};
 
   return (
     <nav className="bg-white flex ">
@@ -185,12 +185,13 @@ useEffect(() => {
           <FiHeart ></FiHeart>
           </Link>
 
-          <Link
-            to={user?.isAdmin ? "/admin" : "/profile"}
-            className="rounded-full p-2 text-xl text-gray-600 transition hover:bg-purple-100 hover:text-purple-600"
-          >
-            <FiUser />
-          </Link>
+          <button
+  type="button"
+  onClick={handleUserClick}
+  className="rounded-full p-2 text-xl text-gray-600 transition hover:bg-purple-100 hover:text-purple-600"
+>
+  <FiUser />
+</button>
 
         </div>
 

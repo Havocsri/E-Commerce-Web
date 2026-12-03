@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../api/api";
+import { toast } from "react-toastify";
 
 function Login() {
   const navigate = useNavigate();
@@ -22,6 +23,9 @@ function Login() {
       setLoading(true);
       const response = await API.post("/auth/login", formData);
 
+        // Show login success message
+      toast.success("Login successful!");
+
     // Check whether the logged-in user is an admin
     if (response.data.isAdmin === true) {
       navigate("/admin");
@@ -29,7 +33,7 @@ function Login() {
       navigate("/profile");
     }
     } catch (error) {
-      setError(
+      toast.error(
           error.response?.data?.message ||
           "Login failed"
       );

@@ -17,6 +17,8 @@ import Profile from "./pages/Profile";
 import Admin from "./pages/Admin";
 import AdminProducts from "./pages/AdminProducts";
 import AdminOrders from "./pages/AdminOrders";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function MainLayout() {
   return (
@@ -31,6 +33,7 @@ function MainLayout() {
 
 function App() {
   return (
+    <>
     <Routes>
       <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
@@ -49,7 +52,6 @@ function App() {
         <Route path="/admin/orders" element={<AdminOrders />} />
       </Route>
        
-      
       <Route
         path="*"
         element={
@@ -57,8 +59,18 @@ function App() {
             <h1 className="text-3xl font-bold">404 - Page Not Found</h1>
           </div>
         }
-      />
+       />
     </Routes>
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        pauseOnHover
+        theme="light"
+       />
+   </>
   );
 }
 
