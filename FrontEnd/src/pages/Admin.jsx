@@ -11,7 +11,7 @@ function Admin() {
       </h2>
 
       <p className="text-gray-500 mt-2">
-        Welcome to ShoEase Admin Panel.
+        Welcome to Lavirs Admin Panel.
       </p>
 
       {/* Dashboard Cards */}

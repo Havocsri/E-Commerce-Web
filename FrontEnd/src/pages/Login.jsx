@@ -20,8 +20,14 @@ function Login() {
 
     try {
       setLoading(true);
-      await API.post("/auth/login", formData);
-      navigate("/");
+      const response = await API.post("/auth/login", formData);
+
+    // Check whether the logged-in user is an admin
+    if (response.data.isAdmin === true) {
+      navigate("/admin");
+    } else {
+      navigate("/profile");
+    }
     } catch (error) {
       setError(
           error.response?.data?.message ||

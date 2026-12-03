@@ -10,8 +10,11 @@ function NavBar() {
   const navigate = useNavigate();
   // State to control search suggestions visibility
   const [showSuggestions, setShowSuggestions] = useState(false);
-  
+  // Store all products fetched from the database
    const [allProducts, setAllProducts] = useState([]);
+
+  // Store the logged-in user details
+  const [user, setUser] = useState(null);
 
    // Search product
   const handleSearch = (e) => {
@@ -65,6 +68,20 @@ function NavBar() {
       `/products?search=${encodeURIComponent(productName)}`
     );
   };
+
+  // Fetch the logged-in user's profile details
+useEffect(() => {
+  const fetchUser = async () => {
+    try {
+      const response = await API.get("/auth/profile");
+      setUser(response.data);
+    } catch {
+      setUser(null);
+    }
+  };
+
+  fetchUser();
+}, []);
 
   return (
     <nav className="bg-white flex ">
@@ -169,7 +186,7 @@ function NavBar() {
           </Link>
 
           <Link
-            to="/profile"
+            to={user?.isAdmin ? "/admin" : "/profile"}
             className="rounded-full p-2 text-xl text-gray-600 transition hover:bg-purple-100 hover:text-purple-600"
           >
             <FiUser />
