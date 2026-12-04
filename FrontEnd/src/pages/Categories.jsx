@@ -30,7 +30,7 @@ function Categories() {
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-6">
           {categories.map((category) => (
             <Link
-              to="/products"
+              to={`/products?category=${encodeURIComponent(category.name)}`}
               key={category.name}
               className="group overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-md"
             >
