@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import API from "../api/api";
+import { toast } from "react-toastify";
 
 function ProductDetails() {
   const { id } = useParams();
@@ -11,10 +12,7 @@ function ProductDetails() {
   const [error, setError] = useState("");
   const [selectedImage, setSelectedImage] = useState(0);
 
-  // cart  error
-    const [cartError, setCartError] = useState("");
-
-      // Store selected favorite product IDs
+     // Store selected favorite product IDs
     const [favorites, setFavorites] = useState([]);
     
   const [favoriteError, setFavoriteError] = useState("");
@@ -56,16 +54,14 @@ function ProductDetails() {
   const handleAddToCart = async (productId) => {
     try {
 
-      setCartError("");
-
       await API.post(`/cart/${productId}`, {
         qty: 1
       });
-
+      toast.success("Added to cart successfully!");
 
 
     } catch (error) {
-      setCartError(
+      toast.error(
         error.response?.data?.message || "Failed to add product"
       );
     }
@@ -87,12 +83,6 @@ function ProductDetails() {
   return (
     <div className="min-h-screen bg-gray-50 py-10">
       <div className="max-w-6xl mx-auto px-4">
-
-         {cartError && (
-                <p className="text-red-500 text-center text-sm mb-4">
-                  {cartError}
-                </p>
-              )}
 
         {favoriteError && (
           <p className="text-red-500 text-sm mb-4 text-center">
