@@ -60,7 +60,14 @@ function ProductFilters({
                   type="radio"
                   name="category"
                   checked={selectedCategory === category}
-                  onChange={() => setSelectedCategory(category)}
+                  onChange={() => {
+                    setSelectedCategory(category);
+                    if (window.innerWidth < 1024) {
+                       document
+                        .getElementById("products-section")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
                   className="accent-black"
                 />
 

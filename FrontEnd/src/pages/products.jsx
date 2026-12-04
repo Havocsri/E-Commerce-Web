@@ -181,6 +181,13 @@ function Products() {
             Discover products made for your style.
           </p>
         </div>
+                <button
+                 type="button"
+                 onClick={() => setShowFilters((visible) => !visible)}
+                 className="mb-4 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium lg:hidden"
+                >
+                {showFilters ? "Hide Filters" : "Show Filters"}
+                </button>
 
         {/* Main layout containing filters and product cards */}
         <div className="flex flex-col lg:flex-row gap-8">
@@ -204,7 +211,7 @@ function Products() {
 
         
           {/* Products section */}
-          <section className="flex-1 min-w-0">
+          <section id="products-section" className="flex-1 min-w-0">
 
             {/* Product count and sorting dropdown */}
             <div className="flex flex-wrap justify-between items-center gap-3 mb-5">
