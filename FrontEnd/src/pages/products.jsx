@@ -18,9 +18,15 @@ function Products() {
   // Store selected favorite product IDs
   const [favorites, setFavorites] = useState([]);
 
+  // search 
+  const [searchParams] = useSearchParams();
+
+  
+  const categoryFromUrl = searchParams.get("category") || "All Products";
+  const searchQuery = searchParams.get("search") || "";
+
   // Store selected filter values
-  const [selectedCategory, setSelectedCategory] =
-    useState("All Products");
+  const [selectedCategory, setSelectedCategory] =  useState(categoryFromUrl);
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [selectedDiscount, setSelectedDiscount] = useState("All");
@@ -29,12 +35,7 @@ function Products() {
   // Control mobile filter visibility
   const [showFilters, setShowFilters] = useState(false);
 
-  // search 
-  const [searchParams] = useSearchParams();
-
-  const searchQuery = searchParams.get("search") || "";
-  
-// fav error
+  // fav error
   const [favoriteError, setFavoriteError] = useState("");
 
   const navigate = useNavigate();
@@ -59,7 +60,6 @@ function Products() {
   }, []);
 
 
-  // Add or remove a product from favorites
   // Add or remove a product from backend favorites
  const handleFavorite = async (productId) => {
   try {
@@ -111,6 +111,7 @@ function Products() {
         product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
         product.brand.toLowerCase().includes(searchQuery.toLowerCase());
+      
       // Check category match
       const categoryMatch = selectedCategory === "All Products" ||
         product.category === selectedCategory;

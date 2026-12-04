@@ -18,6 +18,7 @@ function ProductFilters({
     "Electronics",
     "Women's Handbags",
     "Footwear",
+    "Kids Toys"
   ];
 
     return (

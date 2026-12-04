@@ -42,7 +42,7 @@ function Category() {
         {categories.map((category, index) => (
 
           <Link
-            to="/products"
+            to={`/products?category=${encodeURIComponent(category.name)}`}
             key={index}
             className="overflow-hidden rounded-lg shadow-md"
           >
