@@ -16,6 +16,7 @@ function ProductDetails() {
     const [favorites, setFavorites] = useState([]);
     
   const [favoriteError, setFavoriteError] = useState("");
+
   // Fetch product details
   useEffect(() => {
     const fetchProduct = async () => {
@@ -32,7 +33,23 @@ function ProductDetails() {
     fetchProduct();
   }, [id]);
 
-     // Add or remove a product from favorites
+  useEffect(() => {
+    const loadFavorites = async () => {
+      try {
+        const response = await API.get("/favorites");
+        const favoriteIds = response.data.map((item) =>
+          item._id.toString()
+        );
+        setFavorites(favoriteIds);
+      } catch {
+        setFavorites([]);
+      }
+    };
+
+    loadFavorites();
+  }, []);
+
+   
       // Add or remove a product from backend favorites
      const handleFavorite = async (productId) => {
       try {

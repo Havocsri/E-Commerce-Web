@@ -59,6 +59,21 @@ function Products() {
     fetchProducts();
   }, []);
 
+  useEffect(() => {
+    const loadFavorites = async () => {
+      try {
+        const response = await API.get("/favorites");
+        const favoriteIds = response.data.map((item) =>
+          item._id.toString()
+        );
+        setFavorites(favoriteIds);
+      } catch {
+        setFavorites([]);
+      }
+    };
+
+    loadFavorites();
+  }, []);
 
   // Add or remove a product from backend favorites
  const handleFavorite = async (productId) => {
