@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import API from "../api/api";
 
 function Checkout() {
@@ -11,15 +11,33 @@ function Checkout() {
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+   // Get Buy Now product details
+  const buyNowProduct = location.state?.buyNowProduct;
+  const buyNowQty = location.state?.qty || 1;
 
   // Fetch cart products
   useEffect(() => {
     const fetchCart = async () => {
       try {
         setError("");
-
-        const response = await API.get("/cart");
-        setCartItems(response.data);
+      // If user clicks Buy Now
+        if (buyNowProduct) {
+          setCartItems([
+            {
+              _id: buyNowProduct._id,
+              name: buyNowProduct.name,
+              price: buyNowProduct.price,
+              images: buyNowProduct.images,
+              qty: buyNowQty,
+            },
+          ]);
+        } else {
+          // Normal cart checkout
+          const response = await API.get("/cart");
+          setCartItems(response.data);
+        }
 
       } catch (error) {
         setError(
@@ -31,7 +49,7 @@ function Checkout() {
     };
 
     fetchCart();
-  }, []);
+  }, [buyNowProduct, buyNowQty]);
 
   // Calculate total price
   const totalPrice = cartItems.reduce(

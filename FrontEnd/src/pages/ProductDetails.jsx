@@ -1,12 +1,12 @@
 
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams,useNavigate} from "react-router-dom";
 import API from "../api/api";
 import { toast } from "react-toastify";
 
 function ProductDetails() {
   const { id } = useParams();
-
+  const navigate = useNavigate();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -232,13 +232,27 @@ function ProductDetails() {
               )}
             </p>
 
+            <div className="flex gap-4">
              <button
                         type="button"
                         onClick={() => handleAddToCart(product._id)}
-                        className="w-full mt-4 bg-black text-white py-2.5 rounded-lg text-xs sm:text-sm font-medium hover:bg-gray-800 transition"
+                        className="w-50 mt-4 bg-black text-white py-2.5 rounded-lg text-xs sm:text-sm font-medium hover:bg-gray-800 transition"
                       >
                         Add to Cart
-                      </button>
+            </button>
+             <button
+                        type="button"
+                        onClick={() => navigate("/checkout", {
+                          state: {
+                          buyNowProduct: product,
+                          qty: 1,
+                          },
+                         })}
+                        className="w-50 mt-4 bg-black text-white py-2.5 text-center rounded-lg text-xs sm:text-sm font-medium hover:bg-gray-800 transition"
+                      >
+                        Buy Now
+              </button>
+            </div>
           </div>
         </div>
       </div>
