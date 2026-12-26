@@ -1,0 +1,20 @@
+
+services:
+  backend:
+    build: ../E-Com-Backend
+    container_name: lavirs-backend-container
+    ports:
+      - "5000:5000"
+    env_file:
+      - ../E-Com-Backend/.env
+
+  frontend:
+    build:
+      context: ./FrontEnd
+      args:
+        VITE_API_URL: /api
+    container_name: lavirs-frontend-container
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
